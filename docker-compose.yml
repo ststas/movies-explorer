@@ -5,14 +5,16 @@ services:
     restart: unless-stopped
     build: ./backend
     container_name: movies-explorer-backend
+    # Published on localhost only: the host nginx proxies /movies/api/ here
     ports:
-      - "4002:4002"
-    volumes:
-      - ./backend:/app
+      - "127.0.0.1:4002:4002"
+    # Settings and secrets (URI, JWT_SECRET) are passed at runtime from the
+    # git-ignored backend/.env; it is no longer baked into the image
+    env_file:
+      - ./backend/.env
     environment:
       - NODE_ENV=production
       - PORT=4002
-      - MONGO_URI=mongodb://mongo:27017/movies-explorer
     depends_on:
       - mongo
     networks:
@@ -24,21 +26,23 @@ services:
     restart: unless-stopped
     image: mongo:6
     container_name: movies-explorer-mongo
+    # No published ports: the database has no authentication, so it must be
+    # reachable only by the backend over the compose network (mongo:27017)
     volumes:
       - mongo_movies-explorer_data:/data/db
     networks:
       - movies-explorer-network
     mem_limit: 128m
     memswap_limit: 150m
-    ports:
-      - "27019:27017"
 
   frontend:
     restart: unless-stopped
     build: ./frontend
     container_name: movies-explorer-frontend
+    # nginx inside the container listens on 3000; the host nginx proxies
+    # /movies/ to localhost:3002
     ports:
-      - "3002:3002"
+      - "127.0.0.1:3002:3000"
     depends_on:
       - backend
     networks:
