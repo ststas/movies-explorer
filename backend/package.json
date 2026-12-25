@@ -1,6 +1,6 @@
 {
   "name": "movies-explorer-api",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Movies Backend",
   "main": "app.js",
   "scripts": {
