@@ -1,6 +1,8 @@
 export const BEATFILM_URL = "https://api.nomoreparties.co/beatfilm-movies";
 export const BASE_BEATFILM_URL = "https://api.nomoreparties.co";
-export const BASE_USER_URL = "https://ststas.dev/movies/api";
+// Relative: the API is on the same host as the frontend (locally, in the
+// cluster and on ststas.dev), so one build works everywhere without CORS
+export const BASE_USER_URL = "/movies/api";
 
 export const ICONS = [
   "HTML",
